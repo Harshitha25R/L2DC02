@@ -1,0 +1,24 @@
+/* Footprint Trail theme: warm sand, Ulipsu purple, trail teal. Fonts are bundled (OFL), never linked. */
+@font-face{font-family:"Bubblegum Sans";font-style:normal;font-weight:400;font-display:swap;src:url("../Assets/Fonts/bubblegum-sans-400.woff2") format("woff2")}
+@font-face{font-family:"Quicksand";font-style:normal;font-weight:400;font-display:swap;src:url("../Assets/Fonts/quicksand-400.woff2") format("woff2")}
+@font-face{font-family:"Quicksand";font-style:normal;font-weight:700;font-display:swap;src:url("../Assets/Fonts/quicksand-700.woff2") format("woff2")}
+
+:root{
+  --sand:#FFF3DC; --sand2:#FBE3B8; --paper:#FFFFFF; --ink:#1E2A4A; --muted:#4D5B7C;
+  --purple:#410099; --purple-l:#EADFFF; --teal:#0E8C99; --teal-d:#0A6670; --teal-l:#D4F3F1;
+  --orange:#C94F0E; --orange-d:#8F3507; --gold:#FFC93C; --line:#C9B88F; --line2:#E7D7B0;
+  --ok:#0B6B42; --ok-bg:#DDF7EA; --no:#A3201A; --no-bg:#FFE3DF;
+  --hint:#6B3F00; --hint-bg:#FFF0C2; --rev:#244A9A; --rev-bg:#E4EDFF;
+  --f-title:"Bubblegum Sans","Segoe UI",system-ui,sans-serif;
+  --f-body:"Quicksand","Segoe UI",system-ui,sans-serif;
+}
+
+/* text roles: each role has its own font, size and colour */
+.t-title{font:400 60px/1.05 var(--f-title);color:var(--purple);letter-spacing:.5px}
+.t-question{font:400 48px/1.15 var(--f-title);color:var(--ink)}
+.t-task{font:700 40px/1.2 var(--f-body);color:var(--ink)}
+.t-cta{font:400 44px/1 var(--f-title);color:#fff;letter-spacing:.5px}
+.t-feedback{font:700 34px/1.2 var(--f-body)}
+.t-feedback.ok{color:var(--ok)}.t-feedback.no{color:var(--no)}.t-feedback.rev{color:var(--rev)}
+.t-hint{font:700 34px/1.2 var(--f-body);color:var(--hint)}
+.t-label{font:700 30px/1.15 var(--f-body);color:var(--muted)}

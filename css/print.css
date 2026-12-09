@@ -1,0 +1,12 @@
+/* Project page: hidden on screen, the only thing printed. A4 landscape, no link in the footer. */
+#printPage{display:none}
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  html,body{height:auto;overflow:visible;background:#fff}
+  #vp{display:none!important}
+  #printPage{display:block}
+  #printPage .pp{zoom:.56;border:0;padding:0;font-family:var(--f-body)}
+  #printPage .t-label{font:700 28px/1.15 var(--f-body);color:#4D5B7C}
+  #printPage .pp-ilm{color:#410099}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}

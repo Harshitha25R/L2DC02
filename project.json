@@ -1,0 +1,14 @@
+{
+  "code": "L2DC02",
+  "title": "Footprint Trail",
+  "ilm": "Digital Footprint: Your Online Journey & Its Traces",
+  "projectSource": "Digital Footprint Diary",
+  "subject": "Digital Citizenship",
+  "level": "L2",
+  "objective": "Apply the diary method to a week of simulated online activity: record entries, calculate time per category, interpret the pattern and set a realistic goal.",
+  "bloomsFocus": "Apply",
+  "imageAgent": "agy",
+  "scoring": "skill house rules",
+  "stages": ["setup", "log", "measure", "total", "reflect", "goal"],
+  "status": "built and play-tested in a browser; VO clips not recorded; skill check scripts not run (engine not available)"
+}
