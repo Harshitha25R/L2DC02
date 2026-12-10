@@ -16,3 +16,18 @@ window.NARRATION = {
   n_goal:   "A diary only helps if it changes something. Plan a better week, then test your plan.",
   n_done:   "Mission complete. You used the diary method like a real tracker. Keep your own diary this week and upload it on Ulipsu."
 };
+
+/* Heading clips: the screen title plus the task line, read aloud after Tracker's narration (clip names: vo/<key>.mp3).
+   "match" is the exact task line shown on screen; "say" is the text to record. Edit both together if you change the wording. */
+window.HEADINGS = [
+  { key: 'h_brief',    match: 'Choose an explorer and a day, then follow the trail.',        say: 'Choose an explorer and a day, then follow the trail.' },
+  { key: 'h_setup',    match: 'Rule your diary page: give each picture its header.',         say: 'Set up your diary. Rule your diary page: give each picture its header.' },
+  { key: 'h_log',      match: 'Match each activity to its entry in the device history.',     say: 'Log the day. Match each activity to its entry in the device history.' },
+  { key: 'h_measure',  match: 'Work out how long each activity lasted, then stamp it.',      say: 'Measure the minutes. Work out how long each activity lasted, then stamp it.' },
+  { key: 'h_total1',   match: 'Sort every footprint into the basket it belongs to.',         say: 'Sort and total. Sort every footprint into the basket it belongs to.' },
+  { key: 'h_total2',   match: 'Weigh each basket: add up its minutes.',                      say: 'Weigh each basket: add up its minutes.' },
+  { key: 'h_reflect1', match: 'Find the habit that left the biggest trail.',                 say: 'Read your trail. Find the habit that left the biggest trail.' },
+  { key: 'h_reflect2', match: 'Pick the sentence that is true about your day.',              say: 'Pick the sentence that is true about your day.' },
+  { key: 'h_goal1',    match: 'Set a goal: move time from fun to homework.',                 say: 'Plan a better week. Set a goal: move time from fun to homework.' },
+  { key: 'h_goal2',    match: 'Week 2: add up the fun minutes.',                             say: 'Week 2: add up the fun minutes.' }
+];

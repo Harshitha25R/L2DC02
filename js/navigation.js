@@ -21,7 +21,10 @@
 
   N.chrome = function(){
     var step = N.step();
-    var t = U.$('#task'); if (t) t.textContent = step && step.task ? step.task : '';
+    var t = U.$('#task'), txt = step && step.task ? step.task : '';
+    if (t) t.textContent = txt;
+    var hk = null; (window.HEADINGS || []).some(function(h){ if (h.match === txt){ hk = h.key; return true; } return false; });
+    if (hk !== N.lastRead){ N.lastRead = hk; App.Guide.read(hk); }
     if (N.kind === 'stage'){
       var i = N.ORDER.indexOf(N.cur.id);
       Sh().progress(i, N.ORDER.length, 'Stage ' + (i + 1) + ' of ' + N.ORDER.length + ': ' + N.cur.title);
@@ -38,7 +41,7 @@
 
   N.go = function(name, opts){
     var main = U.$('#main');
-    Sh().closeHint();
+    Sh().closeHint(); N.lastRead = undefined;
     App.UI.clearSelection(); U.$('#mission').hidden = true; N.pending = false;
     var scr = App.Screens[name]; if (!scr) return;
     main.className = '';
@@ -54,7 +57,7 @@
 
   N.startStage = function(i){
     var st = App.Stages[N.ORDER[i]]; if (!st) return;
-    Sh().closeHint(); App.UI.clearSelection(); U.$('#mission').hidden = true; N.pending = false;
+    Sh().closeHint(); N.lastRead = undefined; App.UI.clearSelection(); U.$('#mission').hidden = true; N.pending = false;
     N.kind = 'stage'; N.cur = st; S.d.screen = 'stage'; S.d.stageIdx = i; S.save();
     U.$('#ttl').textContent = st.title;
     var c = N.content(); S.stage(st.id);

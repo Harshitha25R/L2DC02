@@ -41,7 +41,11 @@ Hints used per stage are recorded in saved state (not yet shown on the page).
 - Text roles: title, question, task line, CTA, feedback, hint, label, each with its own font and colour. Nothing smaller than 28 px on the 1920 x 1080 stage.
 
 ## Voice-over
-The guide "Tracker" (AI-generated fox) rises over a dark shade with captions. Lines are in `narration.js` (keys `intro1`-`intro5`, `n_brief`, `n_<stage>`, `n_done`). The clip list is `vo/VO_SCRIPT.csv`. No clips are shipped: record them with VO Studio as `vo/<key>.mp3`. Until then each line shows as a caption for a reading-time delay. Sound off means captions only.
+The guide "Tracker" (AI-generated fox) rises over a dark shade with captions. Lines are in `narration.js` (keys `intro1`-`intro5`, `n_brief`, `n_<stage>`, `n_done`). There are two kinds of clip, 23 in all, listed in `vo/VO_SCRIPT.csv` (type, clip name, text):
+- **Narration (13):** Tracker's lines, played over the fox with a caption.
+- **Heading (10, keys `h_*`):** the screen title plus the task line, read quietly after the narration finishes, and again when a stage moves to its next phase (for example `h_total1` then `h_total2`). The text to record is `say` in `window.HEADINGS` (`narration.js`); `match` must stay identical to the task line on screen.
+
+All 23 clips are included as **placeholder computer-voice** audio (Windows text-to-speech, Microsoft Zira, slightly slow). To replace one, record it with VO Studio and save it over `vo/<key>.mp3`. Without a narration clip the line shows as a caption for a reading-time delay; without a heading clip nothing plays. Sound off means captions only and no heading audio.
 
 ## Technical notes
 - Plain HTML, CSS and classic scripts. No network calls, no cookies, no keys, no personal data. Saved state uses `localStorage` inside try/catch with an in-memory fallback.
@@ -67,7 +71,7 @@ Art is AI-generated with **AGY** (the `agy` CLI): guide, four explorers, 12 acti
 - Opening from a `file://` path was not verified in a browser (the project uses relative paths and classic scripts only).
 - The Print or save PDF button builds the page and calls `window.print()`; the print dialog output was not inspected.
 - Hints used are saved but not shown on the project page.
-- No audio clips exist yet, so narration runs on timed captions.
+- The voice-over is a robotic text-to-speech placeholder until real recordings replace it.
 
 ## Assumptions
 - Reveal after 3 wrong tries scores 0 XP (the skill does not say; the Ask v1.2 gives 10%).
